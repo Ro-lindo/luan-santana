@@ -1,0 +1,402 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Music, Calendar, Youtube, Instagram, Twitter, Globe, Mail, Award, Mic2, Disc3, PlayCircle, MapPin } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+
+// ============================================
+// Portfólio do Luan Santana — Componente React
+// Pronto para publicar no GitHub Pages/Vercel
+// - Estilos com Tailwind
+// - Animações com Framer Motion
+// - Ícones com lucide-react
+// - UI com shadcn/ui
+// - Gráfico com Recharts
+// ============================================
+
+const listenersData = [
+  { month: "Jan", value: 9.2 },
+  { month: "Fev", value: 9.5 },
+  { month: "Mar", value: 9.3 },
+  { month: "Abr", value: 9.8 },
+  { month: "Mai", value: 10.1 },
+  { month: "Jun", value: 10.4 },
+  { month: "Jul", value: 10.2 },
+  { month: "Ago", value: 10.7 },
+  { month: "Set", value: 10.6 },
+  { month: "Out", value: 10.9 },
+  { month: "Nov", value: 11.2 },
+  { month: "Dez", value: 11.5 },
+];
+
+const albums = [
+  {
+    title: "Viva (Ao Vivo)",
+    year: 2019,
+    cover: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200&auto=format&fit=crop",
+    tags: ["ao vivo", "sertanejo"],
+    highlights: ["Singles de grande alcance", "Produção de arena"],
+  },
+  {
+    title: "1977",
+    year: 2016,
+    cover: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200&auto=format&fit=crop",
+    tags: ["colaborações", "pop"],
+    highlights: ["Parcerias com artistas", "Conceito cinematográfico"],
+  },
+  {
+    title: "Nosso Tempo é Hoje",
+    year: 2013,
+    cover: "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?q=80&w=1200&auto=format&fit=crop",
+    tags: ["estúdio", "hits"],
+    highlights: ["Faixas radiofônicas", "Premiações"],
+  },
+];
+
+const videos = [
+  {
+    title: "Luan Santana — Clipe Oficial (Exemplo)",
+    id: "dQw4w9WgXcQ", // substitua pelo ID do YouTube
+  },
+  {
+    title: "Bastidores de Turnê (Exemplo)",
+    id: "9bZkp7q19f0",
+  },
+];
+
+const shows = [
+  { date: "2025-09-10", city: "São Paulo, SP", venue: "Allianz Parque" },
+  { date: "2025-09-21", city: "Rio de Janeiro, RJ", venue: "Jeunesse Arena" },
+  { date: "2025-10-05", city: "Curitiba, PR", venue: "Pedreira Paulo Leminski" },
+];
+
+const socials = [
+  { label: "Site Oficial", href: "https://example.com", icon: Globe },
+  { label: "YouTube", href: "https://youtube.com/@EXEMPLO", icon: Youtube },
+  { label: "Instagram", href: "https://instagram.com/EXEMPLO", icon: Instagram },
+  { label: "Twitter/X", href: "https://twitter.com/EXEMPLO", icon: Twitter },
+];
+
+function Section({ id, title, icon: Icon, children, subtitle }) {
+  return (
+    <section id={id} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+        <div className="flex items-center gap-3 mb-6">
+          <Icon className="w-6 h-6" />
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">{title}</h2>
+        </div>
+        {subtitle && <p className="text-muted-foreground mb-6">{subtitle}</p>}
+        {children}
+      </motion.div>
+    </section>
+  );
+}
+
+function Nav() {
+  const items = [
+    { id: "sobre", label: "Sobre" },
+    { id: "discografia", label: "Discografia" },
+    { id: "agenda", label: "Agenda" },
+    { id: "videos", label: "Vídeos" },
+    { id: "contato", label: "Contato" },
+  ];
+
+  return (
+    <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+      <nav className="max-w-6xl mx-auto flex items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 h-16">
+        <a href="#home" className="font-bold text-lg tracking-tight flex items-center gap-2">
+          <Mic2 className="w-5 h-5" />
+          Luan Santana
+        </a>
+        <div className="hidden sm:flex items-center gap-1">
+          {items.map((it) => (
+            <a key={it.id} href={`#${it.id}`} className="px-3 py-2 rounded-xl hover:bg-accent hover:text-accent-foreground transition text-sm">
+              {it.label}
+            </a>
+          ))}
+        </div>
+        <div className="flex items-center gap-2">
+          <Button asChild size="sm" className="rounded-2xl">
+            <a href="#contato">Contato</a>
+          </Button>
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="home" className="relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-b from-background to-transparent" />
+      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center px-4 sm:px-6 lg:px-8 py-16">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="space-y-6">
+          <Badge className="rounded-2xl w-fit">Artista • Cantor • Compositor</Badge>
+          <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+            Luan Santana
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-prose">
+            Portfólio artístico com releases, discografia, agenda de shows e conteúdo em vídeo. Este template é open-source e pronto para deploy no GitHub Pages.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild className="rounded-2xl">
+              <a href="#discografia"><Disc3 className="w-4 h-4 mr-2" /> Discografia</a>
+            </Button>
+            <Button asChild variant="outline" className="rounded-2xl">
+              <a href="#videos"><PlayCircle className="w-4 h-4 mr-2" /> Vídeos</a>
+            </Button>
+          </div>
+          <div className="flex flex-wrap gap-3 pt-2">
+            {socials.map(({ label, href, icon: Icon }, i) => (
+              <Button key={i} variant="ghost" asChild className="rounded-2xl">
+                <a href={href} target="_blank" rel="noreferrer" className="flex items-center gap-2">
+                  <Icon className="w-4 h-4" /> {label}
+                </a>
+              </Button>
+            ))}
+          </div>
+        </motion.div>
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
+          <div className="aspect-square rounded-3xl overflow-hidden shadow-xl border">
+            <img
+              src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1600&auto=format&fit=crop"
+              alt="Luan Santana ao vivo"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+function KPIs() {
+  const stats = [
+    { label: "Álbuns", value: 8, icon: Disc3 },
+    { label: "Prêmios", value: 30, icon: Award },
+    { label: "Anos de Carreira", value: 16, icon: Music },
+    { label: "Média de shows/ano", value: 80, icon: Calendar },
+  ];
+  return (
+    <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-4 px-4 sm:px-6 lg:px-8">
+      {stats.map((s, i) => (
+        <Card key={i} className="rounded-3xl">
+          <CardContent className="p-5 flex items-center gap-4">
+            <s.icon className="w-6 h-6" />
+            <div>
+              <div className="text-2xl font-bold leading-none">{s.value}</div>
+              <div className="text-sm text-muted-foreground">{s.label}</div>
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+function Sobre() {
+  return (
+    <Section id="sobre" title="Sobre" icon={Mic2} subtitle="Release resumido para imprensa e contratantes.">
+      <div className="grid md:grid-cols-3 gap-6">
+        <Card className="md:col-span-2 rounded-3xl">
+          <CardHeader>
+            <CardTitle>Release</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p>
+              Luan Santana é um cantor e compositor brasileiro de destaque na música pop/sertanejo. Este portfólio compila marcos da carreira, lançamentos e agenda de shows. Substitua os textos por informações oficiais antes de publicar.
+            </p>
+            <p className="text-muted-foreground text-sm">
+              <strong>Aviso:</strong> Nomes de locais/datas aqui são exemplos. Atualize com dados reais.
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="rounded-3xl">
+          <CardHeader>
+            <CardTitle>Alcance Digital</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="h-40">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={listenersData} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="month" />
+                  <YAxis domain={[0, 12]} tickFormatter={(v) => `${v}M`} />
+                  <Tooltip formatter={(v) => `${v}M ouvintes`} />
+                  <Line type="monotone" dataKey="value" strokeWidth={2} dot={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </Section>
+  );
+}
+
+function Discografia() {
+  return (
+    <Section id="discografia" title="Discografia" icon={Disc3} subtitle="Alguns álbuns/destaques (exemplos)">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {albums.map((a, i) => (
+          <Card key={i} className="overflow-hidden rounded-3xl">
+            <div className="aspect-[4/3]">
+              <img src={a.cover} alt={a.title} className="w-full h-full object-cover" />
+            </div>
+            <CardHeader className="pb-1">
+              <CardTitle className="flex items-center justify-between">
+                <span>{a.title}</span>
+                <Badge variant="secondary" className="rounded-2xl">{a.year}</Badge>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="flex gap-2 flex-wrap">
+                {a.tags.map((t, idx) => (
+                  <Badge key={idx} className="rounded-2xl" variant="outline">{t}</Badge>
+                ))}
+              </div>
+              <ul className="list-disc pl-5 text-sm text-muted-foreground">
+                {a.highlights.map((h, idx) => (
+                  <li key={idx}>{h}</li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Agenda() {
+  return (
+    <Section id="agenda" title="Agenda" icon={Calendar} subtitle="Próximos shows (exemplo)">
+      <div className="grid md:grid-cols-2 gap-6">
+        {shows.map((s, i) => (
+          <Card key={i} className="rounded-3xl">
+            <CardContent className="p-5 flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <MapPin className="w-5 h-5" />
+                <div>
+                  <div className="font-semibold leading-none">{s.city}</div>
+                  <div className="text-sm text-muted-foreground">{s.venue}</div>
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="text-sm text-muted-foreground">Data</div>
+                <div className="font-semibold">{new Date(s.date).toLocaleDateString("pt-BR")}</div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+      <div className="mt-4 text-sm text-muted-foreground">
+        * Substitua por datas oficiais da turnê.
+      </div>
+    </Section>
+  );
+}
+
+function Videos() {
+  return (
+    <Section id="videos" title="Vídeos" icon={PlayCircle} subtitle="Playlist selecionada (IDs de exemplo)">
+      <div className="grid md:grid-cols-2 gap-6">
+        {videos.map((v, i) => (
+          <Card key={i} className="overflow-hidden rounded-3xl">
+            <div className="aspect-video">
+              <iframe
+                className="w-full h-full"
+                src={`https://www.youtube.com/embed/${v.id}`}
+                title={v.title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+            <CardHeader>
+              <CardTitle className="text-base">{v.title}</CardTitle>
+            </CardHeader>
+          </Card>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Contato() {
+  return (
+    <Section id="contato" title="Contato" icon={Mail} subtitle="Envie uma mensagem para a equipe/assessoria.">
+      <div className="grid md:grid-cols-2 gap-6">
+        <Card className="rounded-3xl">
+          <CardHeader>
+            <CardTitle>Fale com a equipe</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="grid grid-cols-1 gap-3">
+              <Input placeholder="Seu nome" />
+              <Input placeholder="Seu email" type="email" />
+              <Textarea placeholder="Sua mensagem" rows={5} />
+              <Button className="rounded-2xl">Enviar</Button>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              * Este formulário é ilustrativo. Conecte a um serviço (Formspark, Netlify Forms, etc.) para receber mensagens.
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="rounded-3xl">
+          <CardHeader>
+            <CardTitle>Assessoria & Booking</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3 text-sm">
+            <p>
+              Para contratações e imprensa, utilize os canais oficiais nas redes sociais ou o email abaixo.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {socials.map(({ label, href, icon: Icon }, i) => (
+                <Button key={i} variant="outline" asChild className="rounded-2xl">
+                  <a href={href} target="_blank" rel="noreferrer" className="flex items-center gap-2">
+                    <Icon className="w-4 h-4" /> {label}
+                  </a>
+                </Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </Section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="border-t mt-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="text-muted-foreground">© {new Date().getFullYear()} Portfólio do Artista</div>
+        <div className="flex items-center gap-2 text-muted-foreground">
+          <span>Template por você • Open-source</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function PortfolioLuanSantana() {
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <Nav />
+      <Hero />
+      <div className="space-y-12">
+        <KPIs />
+        <Sobre />
+        <Discografia />
+        <Agenda />
+        <Videos />
+        <Contato />
+      </div>
+      <Footer />
+    </div>
+  );
+}
